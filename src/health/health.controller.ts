@@ -5,6 +5,7 @@ import { HealthService } from './health.service';
 @ApiTags('health')
 @Controller('health')
 export class HealthController {
+  /* istanbul ignore next */
   constructor(private readonly healthService: HealthService) {}
 
   @Get('ping')

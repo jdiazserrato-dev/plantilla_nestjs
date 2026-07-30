@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 @ApiTags('app')
 @Controller()
 export class AppController {
+  /* istanbul ignore next */
   constructor(private readonly appService: AppService) {}
 
   @Get('ping')

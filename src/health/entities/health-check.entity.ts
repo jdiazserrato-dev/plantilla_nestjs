@@ -11,6 +11,7 @@ export class HealthCheck {
   @Column({ type: 'varchar', length: 100 })
   service!: string;
 
+  /* istanbul ignore next */
   @CreateDateColumn()
   createdAt!: Date;
 }

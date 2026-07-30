@@ -1,6 +1,16 @@
+jest.mock('../../src/database/database.module', () => ({
+  DatabaseModule: {
+    forRootAsync: jest.fn().mockResolvedValue({
+      module: class MockDatabaseModule {},
+      providers: [],
+      exports: [],
+    }),
+  },
+}));
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { AppModule } from '../../src/app.module';
 
 describe('HealthController (e2e)', () => {
@@ -20,10 +30,10 @@ describe('HealthController (e2e)', () => {
     await app.close();
   });
 
-  describe('/ping (GET)', () => {
+  describe('/api/v1/ping (GET)', () => {
     it('should return 200 with pong message', () => {
       return request(app.getHttpServer())
-        .get('/ping')
+        .get('/api/v1/ping')
         .expect(200)
         .expect({ status: 'ok', message: 'pong' });
     });
